@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+:root {
+  --sun-amber: #ffc24a;
+  --haze-amber: #e5a32b;
+  --deep-amber: #c88a1e;
+  --dusk-amber: #9a6a12;
+  --ground-amber: #6e4a0d;
+  --mirror-sun: #ffd55a;
+  --silhouette: #0b0b0b;
+  --hall-surface: #151412;
+  --hall-elevated: #1e1c19;
+  --hall-border: #2e2920;
+  --chalk: #f4efe2;
+  --sand: #b5aa96;
+  --ink-amber: #3b2806;
+  --danger: #e0523a;
+  --ok: #4caf72;
+}
+
+@layer base {
+  html {
+    background-color: var(--silhouette);
+    color: var(--chalk);
+    font-family: 'Public Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--silhouette);
+    color: var(--chalk);
+    caret-color: var(--sun-amber);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--sun-amber);
+    color: var(--silhouette);
+  }
+
+  button:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  label[for],
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  [role='button'],
+  [role='tab'],
+  [role='switch'] {
+    cursor: pointer;
+  }
+
+  :disabled {
+    cursor: not-allowed;
+  }
+
+  a {
+    text-underline-offset: 4px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--sun-amber);
+    outline-offset: 2px;
+  }
+
+  .surface-amber :focus-visible {
+    outline-color: var(--silhouette);
+  }
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--silhouette);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #332c21;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dusk-amber);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
